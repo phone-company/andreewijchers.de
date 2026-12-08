@@ -56,6 +56,11 @@ h2 { margin: 0 0 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: 
 .card.book .cover { width: 168px; flex-shrink: 0; aspect-ratio: 5 / 8; border-radius: 6px; box-shadow: 0 14px 34px rgba(22, 32, 42, 0.18), 0 2px 6px rgba(22, 32, 42, 0.10); object-fit: cover; background: var(--accent-soft); }
 .card.book .text { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .card.book h3 { font-size: 26px; }
+.formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.formats li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 16px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--accent-soft); }
+.formats strong { color: var(--ink); font-weight: 600; }
+.formats span { min-width: 0; }
+.formats .note { flex-basis: 100%; }
 .soon { align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 14px; }
 .contact { display: grid; gap: 14px; }
 .row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
@@ -112,7 +117,11 @@ footer a { color: var(--muted); }
           <div class="text">
             <span class="kind">Buch</span>
             <h3>Mein Alltag mit GrapheneOS<small>Das Smartphone, das dir wirklich gehört</small></h3>
-            <p>Für Einsteiger und Fortgeschrittene, modern und menschlich erklärt. Gebundene Ausgabe, 19,99&nbsp;€.</p>
+            <p>Für Einsteiger und Fortgeschrittene, modern und menschlich erklärt.</p>
+            <ul class="formats">
+              <li><strong>Gebundene Ausgabe</strong><span>19,99&nbsp;€</span></li>
+              <li><strong>E-Book</strong><span>9,99&nbsp;€</span><span class="note">Wird laufend erweitert. Du zahlst einmal, alle Erweiterungen sind inklusive.</span></li>
+            </ul>
             <span class="soon">Erscheint bald</span>
           </div>
         </article>
