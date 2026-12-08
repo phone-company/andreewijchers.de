@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Andree Wijchers</title>
+<meta name="description" content="Andree Wijchers aus Oldenburg: Mobilfunk, Bücher, Podcast und die Notiz-App Chiffre. Kontakt per E-Mail oder Signal.">
+<style>
+:root {
+  --bg: #fbfcfd;
+  --surface: #ffffff;
+  --line: #e3e8ee;
+  --ink: #16202a;
+  --muted: #566372;
+  --accent: #2453a6;
+  --accent-soft: #eaf0fb;
+  --radius: 18px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: #183d7d; }
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 28px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mono { width: 44px; height: 44px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; letter-spacing: 0.02em; font-size: 16px; }
+.top nav { display: flex; gap: 22px; font-size: 15px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.hero { padding-block: 64px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 44px; }
+.hero .portrait { width: 184px; height: 184px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 16px 40px rgba(22, 32, 42, 0.18); background: #111; }
+.hero .intro { flex: 1 1 380px; min-width: 0; }
+.hero h1 { margin: 0 0 18px; font-size: clamp(40px, 7vw, 64px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+.hero p { margin: 0; max-width: 62ch; font-size: clamp(18px, 2.3vw, 20px); color: var(--muted); }
+.hero .place { display: inline-block; margin-bottom: 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+section { padding-block: 40px; }
+h2 { margin: 0 0 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card .kind { font-size: 13px; color: var(--accent); font-weight: 600; }
+.card h3 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
+.card h3 small { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card .more { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 16px; }
+.card .links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-weight: 600; font-size: 16px; }
+.card .links .feed { font-weight: 500; font-size: 14px; color: var(--muted); }
+.card.book { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 24px 32px; }
+.card.book .cover { width: 168px; flex-shrink: 0; aspect-ratio: 5 / 8; border-radius: 6px; box-shadow: 0 14px 34px rgba(22, 32, 42, 0.18), 0 2px 6px rgba(22, 32, 42, 0.10); object-fit: cover; background: var(--accent-soft); }
+.card.book .text { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.card.book h3 { font-size: 26px; }
+.soon { align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 14px; }
+.contact { display: grid; gap: 14px; }
+.row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.row > svg { flex-shrink: 0; width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.row .what { flex: 1 1 260px; min-width: 0; }
+.row .label { font-size: 14px; color: var(--muted); }
+.row .value { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.row .hint { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+button.copy { font: inherit; font-size: 15px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; }
+button.copy:hover { background: #dce6f8; }
+.row .qr { flex: 0 0 calc(100% - 44px); margin-left: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.qrcode { width: 160px; height: 160px; flex-shrink: 0; display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.qrtext { flex: 1 1 200px; min-width: 0; display: grid; gap: 6px; }
+.qrtext p { margin: 0; font-size: 15px; color: var(--muted); }
+.qrtext a { font-size: 15px; font-weight: 600; }
+.legal { color: var(--muted); font-size: 15px; }
+.legal h3 { margin: 26px 0 8px; font-size: 16px; color: var(--ink); }
+.legal p { margin: 0 0 10px; max-width: 70ch; }
+details.legalbox { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+details.legalbox + details.legalbox { margin-top: 14px; }
+details.legalbox summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: 16px; }
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; }
+footer nav { display: flex; gap: 18px; }
+footer a { color: var(--muted); }
+@media (max-width: 560px) { .top nav { display: none; } .hero { padding-block: 40px 32px; } .hero .portrait { width: 132px; height: 132px; } .row .qr { flex-basis: 100%; margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mono" aria-hidden="true">AW</div>
+    <nav aria-label="Seitenbereiche"><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="portrait" src="foto.jpg" alt="Andree Wijchers" width="184" height="184" onerror="this.remove()">
+    <div class="intro">
+      <span class="place">Oldenburg</span>
+      <h1>Andree Wijchers</h1>
+      <p>Seit 1999 arbeite ich in der mobilen Kommunikation und berate Unternehmen und Behörden rund um Endgeräte in öffentlichen Mobilfunknetzen. Nebenbei schreibe ich Bücher, mache einen Podcast und entwickle die Notiz-App Chiffre.</p>
+    </div>
+  </div>
+
+  <section id="projekte">
+    <div class="wrap">
+      <h2>Was ich mache</h2>
+      <div class="cards">
+        <article class="card book">
+          <img class="cover" src="buch-cover.jpg" alt="Titelbild: Mein Alltag mit GrapheneOS" width="168" height="269" onerror="this.remove()">
+          <div class="text">
+            <span class="kind">Buch</span>
+            <h3>Mein Alltag mit GrapheneOS<small>Das Smartphone, das dir wirklich gehört</small></h3>
+            <p>Für Einsteiger und Fortgeschrittene, modern und menschlich erklärt. Gebundene Ausgabe, 19,99&nbsp;€.</p>
+            <span class="soon">Erscheint bald</span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="kind">App</span>
+          <h3>Chiffre<small>Notizen, die sich selbst aufräumen</small></h3>
+          <p>Verschlüsselte Notizen mit Ablaufdatum für Android. Ohne Internet, kostenlos und Open Source.</p>
+          <a class="more" href="https://chiffre.me">chiffre.me</a>
+        </article>
+        <article class="card">
+          <span class="kind">Podcast</span>
+          <h3>Charmant &amp; Witzig<small>Der spontane Talk-Podcast</small></h3>
+          <p>Alltagsthemen, kuriose Fakten und Anekdoten, ohne Drehbuch.</p>
+          <div class="links"><a href="https://open.spotify.com/show/3TDATrdnwnpJSUq6InIDV4">Auf Spotify hören</a><a class="feed" href="https://anchor.fm/s/102b9ca64/podcast/rss">RSS-Feed für andere Podcast-Apps</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <div class="contact">
+        <div class="row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+          <div class="what">
+            <div class="label">E-Mail</div>
+            <div class="value" id="mail">kontakt@andreewijchers.de</div>
+            <p class="hint">Verschlüsselt schreiben: mein PGP-Schlüssel folgt in Kürze.</p>
+          </div>
+          <button class="copy" type="button" data-copy="mail">Kopieren</button>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
+          <div class="what">
+            <div class="label">Signal</div>
+            <div class="value" id="signal">AnW1j.73</div>
+            <p class="hint">In Signal unter „Neuer Chat“ nach dem Benutzernamen suchen.</p>
+          </div>
+          <button class="copy" type="button" data-copy="signal">Kopieren</button>
+          <div class="qr">
+            <svg class="qrcode" viewBox="0 0 49 49" role="img" aria-label="QR-Code: Signal-Kontakt von Andree Wijchers" shape-rendering="crispEdges"><rect width="49" height="49" fill="#fff"/><path fill="#16202a" d="M4 4h7v1h-7zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h2v1h-2zM30 4h4v1h-4zM35 4h2v1h-2zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM17 5h4v1h-4zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM31 5h3v1h-3zM36 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h3v1h-3zM18 6h2v1h-2zM23 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM33 6h2v1h-2zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM31 7h1v1h-1zM35 7h2v1h-2zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h2v1h-2zM18 8h3v1h-3zM23 8h3v1h-3zM27 8h1v1h-1zM29 8h2v1h-2zM32 8h1v1h-1zM34 8h2v1h-2zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h5v1h-5zM21 9h2v1h-2zM24 9h1v1h-1zM28 9h1v1h-1zM30 9h5v1h-5zM36 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM20 11h1v1h-1zM25 11h4v1h-4zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h5v1h-5zM19 12h2v1h-2zM26 12h4v1h-4zM31 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM38 12h5v1h-5zM7 13h2v1h-2zM11 13h1v1h-1zM13 13h2v1h-2zM19 13h1v1h-1zM22 13h4v1h-4zM27 13h3v1h-3zM32 13h1v1h-1zM34 13h3v1h-3zM38 13h1v1h-1zM40 13h1v1h-1zM42 13h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h2v1h-2zM15 14h3v1h-3zM19 14h3v1h-3zM29 14h1v1h-1zM31 14h4v1h-4zM36 14h5v1h-5zM4 15h1v1h-1zM7 15h2v1h-2zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM30 15h2v1h-2zM34 15h5v1h-5zM41 15h1v1h-1zM4 16h3v1h-3zM9 16h2v1h-2zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM20 16h3v1h-3zM26 16h2v1h-2zM30 16h2v1h-2zM33 16h1v1h-1zM35 16h2v1h-2zM41 16h2v1h-2zM44 16h1v1h-1zM5 17h3v1h-3zM9 17h1v1h-1zM11 17h1v1h-1zM16 17h2v1h-2zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h2v1h-2zM28 17h2v1h-2zM31 17h2v1h-2zM38 17h3v1h-3zM44 17h1v1h-1zM4 18h1v1h-1zM10 18h6v1h-6zM17 18h3v1h-3zM21 18h3v1h-3zM25 18h2v1h-2zM29 18h2v1h-2zM33 18h2v1h-2zM36 18h2v1h-2zM39 18h3v1h-3zM5 19h1v1h-1zM7 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h3v1h-3zM28 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM38 19h4v1h-4zM43 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h3v1h-3zM15 20h1v1h-1zM20 20h2v1h-2zM23 20h4v1h-4zM29 20h2v1h-2zM32 20h2v1h-2zM36 20h2v1h-2zM39 20h1v1h-1zM41 20h1v1h-1zM4 21h2v1h-2zM9 21h1v1h-1zM12 21h2v1h-2zM19 21h1v1h-1zM21 21h3v1h-3zM25 21h1v1h-1zM27 21h3v1h-3zM32 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM38 21h4v1h-4zM44 21h1v1h-1zM10 22h4v1h-4zM15 22h1v1h-1zM18 22h4v1h-4zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h1v1h-1zM36 22h1v1h-1zM40 22h1v1h-1zM43 22h1v1h-1zM4 23h3v1h-3zM9 23h1v1h-1zM15 23h2v1h-2zM19 23h9v1h-9zM29 23h1v1h-1zM31 23h1v1h-1zM36 23h3v1h-3zM40 23h2v1h-2zM43 23h2v1h-2zM5 24h2v1h-2zM9 24h3v1h-3zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM20 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM30 24h1v1h-1zM34 24h1v1h-1zM40 24h1v1h-1zM43 24h1v1h-1zM8 25h1v1h-1zM11 25h2v1h-2zM14 25h1v1h-1zM16 25h2v1h-2zM22 25h6v1h-6zM29 25h1v1h-1zM32 25h2v1h-2zM35 25h3v1h-3zM39 25h2v1h-2zM42 25h3v1h-3zM4 26h2v1h-2zM7 26h2v1h-2zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h2v1h-2zM24 26h3v1h-3zM29 26h4v1h-4zM34 26h1v1h-1zM36 26h2v1h-2zM39 26h2v1h-2zM42 26h1v1h-1zM4 27h2v1h-2zM11 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM22 27h1v1h-1zM24 27h4v1h-4zM31 27h1v1h-1zM35 27h1v1h-1zM37 27h1v1h-1zM39 27h1v1h-1zM41 27h1v1h-1zM43 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM9 28h3v1h-3zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h2v1h-2zM26 28h1v1h-1zM28 28h3v1h-3zM33 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM40 28h1v1h-1zM4 29h2v1h-2zM9 29h1v1h-1zM12 29h2v1h-2zM15 29h4v1h-4zM20 29h9v1h-9zM32 29h4v1h-4zM38 29h4v1h-4zM43 29h2v1h-2zM5 30h2v1h-2zM8 30h4v1h-4zM13 30h2v1h-2zM24 30h1v1h-1zM26 30h1v1h-1zM30 30h2v1h-2zM34 30h1v1h-1zM36 30h2v1h-2zM39 30h2v1h-2zM4 31h1v1h-1zM6 31h3v1h-3zM12 31h4v1h-4zM18 31h1v1h-1zM20 31h1v1h-1zM23 31h3v1h-3zM32 31h1v1h-1zM35 31h2v1h-2zM38 31h1v1h-1zM41 31h1v1h-1zM43 31h2v1h-2zM5 32h1v1h-1zM8 32h4v1h-4zM13 32h2v1h-2zM16 32h4v1h-4zM23 32h4v1h-4zM28 32h3v1h-3zM32 32h2v1h-2zM35 32h1v1h-1zM37 32h1v1h-1zM41 32h2v1h-2zM4 33h1v1h-1zM6 33h2v1h-2zM9 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM19 33h4v1h-4zM25 33h1v1h-1zM30 33h2v1h-2zM33 33h2v1h-2zM36 33h2v1h-2zM39 33h2v1h-2zM42 33h2v1h-2zM4 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM17 34h3v1h-3zM22 34h1v1h-1zM24 34h1v1h-1zM27 34h2v1h-2zM31 34h5v1h-5zM37 34h2v1h-2zM40 34h1v1h-1zM4 35h1v1h-1zM6 35h2v1h-2zM9 35h1v1h-1zM14 35h2v1h-2zM17 35h3v1h-3zM22 35h1v1h-1zM25 35h3v1h-3zM30 35h2v1h-2zM35 35h6v1h-6zM4 36h1v1h-1zM6 36h2v1h-2zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h2v1h-2zM18 36h3v1h-3zM24 36h1v1h-1zM26 36h3v1h-3zM30 36h4v1h-4zM35 36h9v1h-9zM12 37h1v1h-1zM16 37h3v1h-3zM23 37h1v1h-1zM27 37h1v1h-1zM32 37h3v1h-3zM36 37h1v1h-1zM40 37h4v1h-4zM4 38h7v1h-7zM13 38h1v1h-1zM15 38h1v1h-1zM17 38h2v1h-2zM20 38h1v1h-1zM22 38h1v1h-1zM26 38h1v1h-1zM28 38h1v1h-1zM31 38h1v1h-1zM33 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h3v1h-3zM17 39h1v1h-1zM20 39h1v1h-1zM23 39h2v1h-2zM27 39h2v1h-2zM30 39h1v1h-1zM32 39h5v1h-5zM40 39h1v1h-1zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM16 40h3v1h-3zM20 40h1v1h-1zM22 40h2v1h-2zM25 40h2v1h-2zM28 40h1v1h-1zM31 40h2v1h-2zM36 40h8v1h-8zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM12 41h3v1h-3zM18 41h1v1h-1zM23 41h1v1h-1zM25 41h1v1h-1zM27 41h1v1h-1zM29 41h2v1h-2zM34 41h1v1h-1zM36 41h2v1h-2zM39 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM12 42h1v1h-1zM14 42h1v1h-1zM22 42h1v1h-1zM25 42h2v1h-2zM30 42h2v1h-2zM33 42h1v1h-1zM35 42h1v1h-1zM37 42h6v1h-6zM4 43h1v1h-1zM10 43h1v1h-1zM14 43h2v1h-2zM17 43h1v1h-1zM22 43h2v1h-2zM25 43h2v1h-2zM28 43h1v1h-1zM30 43h2v1h-2zM37 43h1v1h-1zM40 43h1v1h-1zM43 43h1v1h-1zM4 44h7v1h-7zM12 44h2v1h-2zM16 44h3v1h-3zM20 44h2v1h-2zM23 44h1v1h-1zM28 44h3v1h-3zM33 44h1v1h-1zM35 44h1v1h-1zM38 44h3v1h-3zM42 44h1v1h-1z"/></svg>
+            <div class="qrtext">
+              <p>Oder den Code mit der Kamera deines Handys scannen.</p>
+              <a href="https://signal.me/#eu/pcBaB1X4efCKa2yh9gkDqgzrfJ-aw-ADtL9I06EYskfys_aBn7tCn73chVmjC-Js">Auf dem Handy direkt in Signal öffnen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rechtliches" class="legal">
+    <div class="wrap">
+      <h2>Rechtliches</h2>
+      <details class="legalbox" id="impressum">
+        <summary>Impressum</summary>
+        <h3>Angaben gemäß § 5 DDG</h3>
+        <p>Andree Wijchers<br>Strackerjanstr. 43<br>26129 Oldenburg</p>
+        <h3>Kontakt</h3>
+        <p>E-Mail: kontakt@andreewijchers.de<br>Telefon: +49 171 1581818</p>
+        <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+        <p>Andree Wijchers, Anschrift wie oben.</p>
+      </details>
+      <details class="legalbox" id="datenschutz">
+        <summary>Datenschutz</summary>
+        <h3>Verantwortlicher</h3>
+        <p>Andree Wijchers, Anschrift und Kontakt siehe Impressum.</p>
+        <h3>Keine Cookies, kein Tracking</h3>
+        <p>Diese Seite setzt keine Cookies, verwendet keine Analysewerkzeuge und lädt keine Inhalte von anderen Anbietern nach. Schriften kommen von deinem eigenen Gerät.</p>
+        <h3>Hosting</h3>
+        <p>Die Seite liegt bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Dabei können Daten auch in den USA verarbeitet werden. Einzelheiten stehen in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+        <h3>Kontakt per E-Mail oder Signal</h3>
+        <p>Wenn du mir schreibst, verwende ich deine Angaben nur, um deine Nachricht zu beantworten.</p>
+        <h3>Deine Rechte</h3>
+        <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa bei der Landesbeauftragten für den Datenschutz Niedersachsen.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Andree Wijchers</span>
+    <nav aria-label="Rechtliches"><a href="#impressum" data-open="impressum">Impressum</a><a href="#datenschutz" data-open="datenschutz">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var el = document.getElementById(b.getAttribute("data-copy"));
+    var text = el ? el.textContent.trim() : "";
+    var done = function () { var t = b.textContent; b.textContent = "Kopiert"; setTimeout(function () { b.textContent = t; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { selectText(el); });
+    } else { selectText(el); }
+  });
+});
+function selectText(el) {
+  if (!el) return;
+  var r = document.createRange(); r.selectNodeContents(el);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+// Impressum/Datenschutz aufklappen, wenn man über den Link oder eine Adresse mit #impressum kommt
+function openFromHash() {
+  var id = location.hash.replace("#", "");
+  var d = document.getElementById(id);
+  if (d && d.tagName === "DETAILS") { d.open = true; }
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+</script>
+</body>
+</html>
