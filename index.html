@@ -86,7 +86,9 @@ header.top { padding-block: 28px 0; }
 .hero .place { display: inline-block; margin-bottom: 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 section { padding-block: 40px; }
 h2 { margin: 0 0 22px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } .card.blog { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } .card.blog { grid-column: auto; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card .kind { font-size: 13px; color: var(--accent); font-weight: 600; }
 .card h3 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
@@ -186,7 +188,7 @@ footer a { color: var(--muted); }
           <p>Alltagsthemen, kuriose Fakten und Anekdoten, ohne Drehbuch.</p>
           <div class="links"><a href="https://charmantundwitzig.de">charmantundwitzig.de</a><a href="https://open.spotify.com/show/3TDATrdnwnpJSUq6InIDV4">Auf Spotify hören</a><a class="feed" href="https://anchor.fm/s/102b9ca64/podcast/rss">RSS-Feed für andere Podcast-Apps</a></div>
         </article>
-        <article class="card">
+        <article class="card blog">
           <span class="kind">Blog</span>
           <h3>ginsideout.me<small>Kunst, Technik und Kurioses</small></h3>
           <p>Kurze Beiträge ohne festen Rhythmus: Bilder, Technik und ab und zu etwas Kurioses.</p>
